@@ -1,16 +1,16 @@
 {
   "name": "test1",
   "version": "1.0.0",
-  "description": "",
+  "description": "Koa 2 routing example with normal responses and an HTTP 400 branch.",
   "main": "index.js",
   "dependencies": {
-    "koa": "^2.5.0",
-    "koa-router": "^7.4.0",
-    "koa2": "^2.0.0-alpha.7"
+    "koa": "^2.16.4",
+    "koa-router": "^7.4.0"
   },
   "devDependencies": {},
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "test": "node --test test/routes.test.js"
   },
   "author": "",
   "license": "ISC"

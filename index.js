@@ -11,7 +11,7 @@ router.get('/', async function(ctx) {
 
 router.get('/api/user', async function(ctx) {
 
-    // 檢查 Token，若有問題回傳 400 HTTP StatusCode
+    // 固定測試值只用於示範 HTTP 400。
     if (ctx.query.token == '123')
         ctx.throw(400);
 
@@ -21,7 +21,10 @@ router.get('/api/user', async function(ctx) {
 
 app.use(router.routes());
 
-// app.listen(80);
-app.listen(process.env.PORT || 3000, function() {
-    console.log("Express server listening on port %d in  mode", this.address().port);
-});
+if (require.main === module) {
+    app.listen(process.env.PORT || 3000, function() {
+        console.log('Koa server listening on port %d', this.address().port);
+    });
+}
+
+module.exports = app;
