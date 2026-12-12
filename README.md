@@ -20,6 +20,16 @@ npm test
 | `GET /api/user` 搭配程式指定的測試值 | 400 | 跳過後續的回應設定 |
 | `GET /not-a-route` | 404 | 找不到對應路由 |
 
+## 測試時為什麼不會占用 3000 埠？
+
+[應用程式入口](index.js) 只有在直接執行時才會啟動預設服務。測試匯入的是 `app`，每個案例會自行建立伺服器。
+
+1. [測試程式](test/routes.test.js) 指定 `127.0.0.1` 和埠號 `0`。依 [Node.js 的 listen 說明](https://nodejs.org/api/net.html#serverlistenport-host-backlog-callback)，作業系統會分配可用的埠號。
+2. 等到 `listening` 事件後，測試才讀取 `server.address().port` 組合實際網址。
+3. 測試同時核對狀態碼與回應文字，最後由 `t.after()` 關閉伺服器。
+
+試想只檢查狀態碼會漏掉什麼。首頁與使用者頁面都回應 200，如果兩段文字被意外對調，只有檢查回應內容的測試能抓到這項錯誤。
+
 ## 手動操作
 
 `npm start` 和 [Procfile](Procfile) 都會執行 `node index.js`。連接埠取自 `PORT`，未設定時為 `3000`。請在受控的本機環境測試，並在結束後按 Ctrl+C 關閉服務。
